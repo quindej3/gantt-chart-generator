@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gantt Chart Generator</title>
+  <link rel="stylesheet" href="gantt-style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>Gantt Chart Generator</h1>
+    <p class="subtitle">Plan and visualize your IT project timeline</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-label">Total tasks</p>
+        <p class="stat-value" id="stat-total">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Project duration</p>
+        <p class="stat-value" id="stat-duration">— days</p>
+      </div>
+    </div>
+
+    <div class="add-task-box">
+      <p class="box-title">Add a task</p>
+      <div class="task-row">
+        <input type="text" id="task-name" placeholder="Task name" />
+        <input type="date" id="task-start" />
+        <input type="date" id="task-end" />
+        <select id="task-status">
+          <option value="not started">Not started</option>
+          <option value="in progress">In progress</option>
+          <option value="completed">Completed</option>
+          <option value="delayed">Delayed</option>
+        </select>
+        <button class="add-btn" onclick="addTask()">+ Add</button>
+      </div>
+    </div>
+
+    <div id="task-list"></div>
+
+    <div id="chart-wrap" style="display:none;">
+      <div class="chart-header">
+        <p class="chart-title">Project timeline</p>
+        <div class="legend">
+          <span><span class="legend-dot" style="background:#378ADD;"></span>Not started</span>
+          <span><span class="legend-dot" style="background:#EF9F27;"></span>In progress</span>
+          <span><span class="legend-dot" style="background:#639922;"></span>Completed</span>
+          <span><span class="legend-dot" style="background:#E24B4A;"></span>Delayed</span>
+        </div>
+      </div>
+      <div class="chart-scroll">
+        <canvas id="gantt" role="img" aria-label="Gantt chart showing project task timeline"></canvas>
+      </div>
+    </div>
+
+    <div id="empty-state" class="empty-state">
+      <p>Add tasks above to build your Gantt chart</p>
+    </div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="gantt-script.js"></script>
+</body>
+</html>
